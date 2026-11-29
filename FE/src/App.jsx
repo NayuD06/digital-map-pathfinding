@@ -14,6 +14,11 @@ import { ALGORITHMS } from './constants.js'
 
 const CompareChart = lazy(() => import('./components/CompareChart.jsx'))
 
+const TABS = [
+  { key: 'route', label: 'Tìm đường' },
+  { key: 'benchmark', label: 'Benchmark' },
+]
+
 export default function App() {
   const [user, setUser] = useState(() => currentUser())
   const [authOpen, setAuthOpen] = useState(false)
@@ -30,6 +35,8 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [graphInfo, setGraphInfo] = useState(null)
   const [graphError, setGraphError] = useState('')
+  const [tab, setTab] = useState('route')
+  const graphRequest = useRef(0)
   const [start, setStart] = useState(null)
   const [end, setEnd] = useState(null)
   const [algo, setAlgo] = useState('astar')
@@ -59,10 +66,17 @@ export default function App() {
     migrate()
     return () => { cancelled = true }
   }, [favoritesOpen, user])
+  // Tải thông tin bản đồ; khi lỗi thì nút "Thử lại" gọi lại hàm này.
+  function loadGraphInfo() {
+    const id = ++graphRequest.current
+    setGraphError('')
+    getGraphInfo()
+      .then(value => { if (id === graphRequest.current) setGraphInfo(value) })
+      .catch(e => { if (id === graphRequest.current) setGraphError(e.message) })
+  }
   useEffect(() => {
-    let active = true
-    getGraphInfo().then(value => { if (active) setGraphInfo(value) }).catch(e => { if (active) setGraphError(e.message) })
-    return () => { active = false }
+    loadGraphInfo()
+    return () => { graphRequest.current += 1 }
   }, [])
   function cancelPendingRoute() {
     requestId.current += 1
@@ -157,7 +171,9 @@ export default function App() {
     <main className="map-area" aria-label="Bản đồ tương tác">
       {graphInfo ? <MapView graphInfo={graphInfo} start={start} end={end} results={results} showVisited={showVisited}
         onMapClick={selectMapPoint} onStartMove={moveStart} onEndMove={moveEnd} resetCount={resetCount} placeTarget={placeTarget} />
-        : <div className="map-fallback">{graphError || 'Đang tải dữ liệu bản đồ…'}</div>}
+        : <div className="map-fallback">{graphError
+          ? <div className="map-fallback-error"><p>{graphError}</p><button type="button" onClick={loadGraphInfo}>Thử lại</button></div>
+          : 'Đang tải dữ liệu bản đồ…'}</div>}
       <div className="map-account-actions">
         <button type="button" onClick={() => { if (!user) { setNotice('Bạn cần đăng nhập để sử dụng địa điểm yêu thích.'); openLogin() } else setFavoritesOpen(true) }}>☆ Yêu thích</button>
         {user ? <><button type="button" className="profile-trigger" title="Chỉnh sửa tài khoản" onClick={() => setProfileOpen(true)}>{user.avatar ? <img src={user.avatar} alt="Avatar" /> : <span className="avatar-initial">{user.name.slice(0,1).toUpperCase()}</span>}<span>{user.name}</span></button><button type="button" onClick={doLogout}>Đăng xuất</button></> : <><button type="button" onClick={openLogin}>Đăng nhập</button><button type="button" className="join-action" onClick={() => { setAuthMode('register'); setAuthOpen(true) }}>Đăng ký</button></>}
@@ -176,9 +192,17 @@ export default function App() {
           <p className="brand-slogan">Mỗi hành trình, một khởi đầu.</p>
         </div>
       </header>
-<div className="sidebar-heading">
-  <h1>Tìm đường</h1>
-</div>      <AddressSearch onChoose={choosePlace} />
+      <h1 className="visually-hidden">Tìm đường trên bản đồ số</h1>
+      <nav className="sidebar-tabs" role="tablist" aria-label="Chức năng">
+        {TABS.map(({ key, label }) => (
+          <button type="button" key={key} role="tab" id={`tab-${key}`} aria-controls={`panel-${key}`}
+            aria-selected={tab === key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>{label}</button>
+        ))}
+      </nav>
+      {graphInfo && <p className="graph-meta">{graphInfo.place_name} · {graphInfo.node_count.toLocaleString('vi-VN')} nút · {graphInfo.edge_count.toLocaleString('vi-VN')} cạnh</p>}
+      {/* Giữ cả hai thẻ trong DOM để không mất kết quả khi chuyển thẻ */}
+      <div className="tab-panel" role="tabpanel" id="panel-route" aria-labelledby="tab-route" hidden={tab !== 'route'}>
+      <AddressSearch onChoose={choosePlace} />
       {notice && <div className="notice" role="status">{notice} <button type="button" aria-label="Đóng thông báo" onClick={() => setNotice('')}>×</button></div>}
       <section className="point-section">
         <label className="field-label" htmlFor="from-view">ĐIỂM ĐI</label>
@@ -212,7 +236,10 @@ export default function App() {
         </Suspense>
       )}
       {!summary && !loading && !error && !graphError && canRun && <div className="tip">✧ Đã chọn hai điểm. Nhấn Tìm đường để xem kết quả.</div>}
-      <BenchmarkPanel />
+      </div>
+      <div className="tab-panel" role="tabpanel" id="panel-benchmark" aria-labelledby="tab-benchmark" hidden={tab !== 'benchmark'}>
+        <BenchmarkPanel />
+      </div>
       <footer className="sidebar-footer">Khảo sát bản đồ số & thuật toán tìm đường · ITS</footer>
     </aside>
     {authOpen && <AccountDialog initialMode={authMode} onClose={() => setAuthOpen(false)} onSuccess={account => { setUser(account); setFavorites(listFavorites(account.email)); setAuthOpen(false); setNotice(`Xin chào ${account.name}!`) }} />}

@@ -47,6 +47,8 @@ class CompareResult(BaseModel):
 
 class BenchmarkRow(BaseModel):
     pair: int = Field(description="Chỉ số cặp điểm, bắt đầu từ 0")
+    start_node: int = Field(description="Mã OSM của nút đi")
+    goal_node: int = Field(description="Mã OSM của nút đến")
     straight_m: float = Field(description="Khoảng cách đường chim bay (mét)")
     algorithm: Algorithm
     distance_m: float
@@ -58,13 +60,16 @@ class BenchmarkSummary(BaseModel):
     algorithm: Algorithm
     avg_distance_m: float
     avg_runtime_ms: float
+    median_runtime_ms: float
     avg_visited_count: float
 
 
 class BenchmarkResult(BaseModel):
-    """GET /api/benchmark: số liệu từng cặp điểm và trung bình theo thuật toán."""
+    """POST /api/benchmark: số liệu từng cặp điểm và thống kê theo thuật toán."""
 
+    seed: int = Field(description="Seed đã dùng để chọn cặp điểm, tự sinh khi không truyền")
     pair_count: int
+    astar_faster_count: int = Field(description="Số cặp A* có thời gian chạy thấp hơn Dijkstra")
     summary: list[BenchmarkSummary]
     rows: list[BenchmarkRow]
 

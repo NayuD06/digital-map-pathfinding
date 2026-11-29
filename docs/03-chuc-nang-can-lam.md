@@ -76,7 +76,7 @@ Mức ưu tiên:
 
 ### 2.5 API so sánh — P2
 - [ ] `GET /api/compare?...`: chạy tất cả thuật toán trên cùng cặp điểm
-- [ ] `GET /api/benchmark?n=50`: chạy N cặp điểm ngẫu nhiên, trả về thống kê trung bình
+- [ ] `POST /api/benchmark?n=50&seed=`: chạy N cặp điểm ngẫu nhiên, trả về thống kê trung bình, trung vị thời gian và số cặp A* nhanh hơn
 
 ### 2.6 Kiểm thử — P1
 - [x ] Test Dijkstra và A\* trên đồ thị nhỏ tự tạo (biết trước kết quả)

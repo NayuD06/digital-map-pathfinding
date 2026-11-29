@@ -4,6 +4,8 @@ const runtimeFormat = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 
 
 export default function StatsPanel({ results, mockMode }) {
   if (results.length === 0) return null
+  // Backend gửi tối đa 5.000 tọa độ đã duyệt (lấy mẫu đều), visited_count vẫn là tổng số thật.
+  const sampled = results.find((result) => result.visited.length < result.visited_count)
 
   const rows = [
     [mockMode ? 'Độ dài minh họa' : 'Độ dài đường đi', (result) => formatDistance(result.distance_m)],
@@ -36,6 +38,12 @@ export default function StatsPanel({ results, mockMode }) {
           ))}
         </tbody>
       </table>
+      {!mockMode && sampled && (
+        <p className="route-disclosure">
+          Bản đồ chỉ vẽ {sampled.visited.length.toLocaleString('vi-VN')} nút đã duyệt cho mỗi thuật toán, lấy mẫu đều
+          theo thứ tự duyệt. Số nút đã duyệt trong bảng là tổng số thật.
+        </p>
+      )}
       {mockMode && (
         <p className="route-disclosure">
           Tuyến đường và các nút trên bản đồ là dữ liệu minh họa. Số liệu thuật toán có khi dùng backend của nhóm.

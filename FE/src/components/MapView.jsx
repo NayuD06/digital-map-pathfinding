@@ -64,6 +64,12 @@ export default function MapView({ graphInfo, start, end, results, showVisited, o
         pathOptions={{ color: ALGORITHMS[r.algorithm]?.color || '#2682d8', stroke: false, fillOpacity: 0.22 }} />))}
     {ordered.map((r, index) => <Polyline key={`${r.algorithm}-${index}`} positions={r.path || []} interactive={false}
       pathOptions={{ color: ALGORITHMS[r.algorithm]?.color || '#2682d8', weight: ordered.length > 1 && index === 0 ? 9 : 5, opacity: 0.95 }} />)}
+    {start && end && ordered[0]?.path?.length > 0 && (
+      // Điểm bấm được gắn về nút gần nhất của đồ thị: nối bằng nét đứt để thấy phần chênh lệch vị trí.
+      // Độ dài tuyến chỉ tính trên các cạnh đồ thị, không gồm hai đoạn nét đứt này.
+      <Polyline positions={[[[start.lat, start.lng], ordered[0].path[0]], [ordered[0].path.at(-1), [end.lat, end.lng]]]}
+        interactive={false} pathOptions={{ color: '#495057', weight: 2, dashArray: '4 6' }} />
+    )}
     {start && <DraggableMarker point={start} icon={startIcon} onMove={onStartMove} />}
     {end && <DraggableMarker point={end} icon={endIcon} onMove={onEndMove} />}
   </MapContainer>

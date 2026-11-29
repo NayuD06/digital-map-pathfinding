@@ -20,7 +20,7 @@ function MetricChart({ title, data, metric, unit, allowDecimals }) {
   )
 }
 
-export default function CompareChart({ results }) {
+export default function CompareChart({ results, title = 'So sánh hiệu năng' }) {
   const data = results.map(result => ({
     ...result,
     label: ALGORITHMS[result.algorithm].label,
@@ -29,7 +29,7 @@ export default function CompareChart({ results }) {
 
   return (
     <section className="comparison-chart" aria-labelledby="comparison-chart-heading">
-      <h2 id="comparison-chart-heading">So sánh hiệu năng</h2>
+      <h2 id="comparison-chart-heading">{title}</h2>
       <MetricChart title="Thời gian chạy (ms)" data={data} metric="runtime_ms" unit="ms" allowDecimals />
       <MetricChart title="Số nút đã duyệt" data={data} metric="visited_count" unit="nút" allowDecimals={false} />
     </section>

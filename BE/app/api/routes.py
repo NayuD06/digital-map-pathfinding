@@ -1,5 +1,5 @@
 from random import Random
-from statistics import mean
+from statistics import mean, median
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -105,16 +105,23 @@ def get_compare(
         raise HTTPException(503, "Chức năng tìm đường chưa sẵn sàng") from exc
 
 
-@router.get("/benchmark", response_model=BenchmarkResult, responses={503: ERRORS[503]})
-def get_benchmark(request: Request, n: Annotated[int, Query(ge=1, le=500)] = 50, seed: int = 42):
+@router.post("/benchmark", response_model=BenchmarkResult, responses={503: ERRORS[503]})
+def post_benchmark(
+    request: Request,
+    n: Annotated[int, Query(ge=1, le=500, description="Số cặp điểm ngẫu nhiên")] = 50,
+    seed: Annotated[int | None, Query(description="Cùng seed thì chọn lại cùng các cặp điểm")] = None,
+):
     graph = _graph(request)
+    if seed is None:
+        seed = Random().randrange(1_000_000)
     nodes = list(graph.nodes)
     if len(nodes) < 2:
-        return BenchmarkResult(pair_count=0, summary=[], rows=[])
+        return BenchmarkResult(seed=seed, pair_count=0, astar_faster_count=0, summary=[], rows=[])
 
     rng = Random(seed)
     rows = []
     pair_count = 0
+    astar_faster_count = 0
     for _ in range(n * 10):
         start, goal = rng.sample(nodes, 2)
         try:
@@ -129,12 +136,16 @@ def get_benchmark(request: Request, n: Annotated[int, Query(ge=1, le=500)] = 50,
         for name, result in results.items():
             rows.append(BenchmarkRow(
                 pair=pair_count,
+                start_node=start,
+                goal_node=goal,
                 straight_m=straight_m,
                 algorithm=name,
                 distance_m=result["distance_m"],
                 runtime_ms=result["runtime_ms"],
                 visited_count=result["visited_count"],
             ))
+        if results["astar"]["runtime_ms"] < results["dijkstra"]["runtime_ms"]:
+            astar_faster_count += 1
         pair_count += 1
         if pair_count == n:
             break
@@ -147,6 +158,13 @@ def get_benchmark(request: Request, n: Annotated[int, Query(ge=1, le=500)] = 50,
                 algorithm=name,
                 avg_distance_m=mean(row.distance_m for row in algorithm_rows),
                 avg_runtime_ms=mean(row.runtime_ms for row in algorithm_rows),
+                median_runtime_ms=median(row.runtime_ms for row in algorithm_rows),
                 avg_visited_count=mean(row.visited_count for row in algorithm_rows),
             ))
-    return BenchmarkResult(pair_count=pair_count, summary=summary, rows=rows)
+    return BenchmarkResult(
+        seed=seed,
+        pair_count=pair_count,
+        astar_faster_count=astar_faster_count,
+        summary=summary,
+        rows=rows,
+    )
