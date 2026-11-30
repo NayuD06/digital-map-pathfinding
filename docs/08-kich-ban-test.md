@@ -254,7 +254,7 @@ Có thể chọn điểm chính xác bằng 4 nút gợi ý dưới ô tìm đ�
 | Mã | Ca kiểm thử | Bước thực hiện | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|---|
 | FE-PT-01 | Trạng thái ban đầu | Quan sát thanh bên sau khi tải | Không có | Ô ĐIỂM ĐI và ĐIỂM ĐẾN ghi "Chọn trên bản đồ", gợi ý "Bấm lên bản đồ để chọn điểm đi". Nút **⌁ Tìm đường**, **◇ So sánh cách tìm đường** và **Xóa tuyến** bị vô hiệu |
-| FE-PT-02 | Chọn điểm đi | Bấm một điểm trong khung bao | Gần P1 | Ghim A màu xanh lá xuất hiện. Ô ĐIỂM ĐI hiện "Đang xác định địa điểm…" rồi hiện tên và địa chỉ tra từ Nominatim. Gợi ý đổi thành "Đã chọn điểm đi · Bấm để chọn điểm đến". Nút Tìm đường vẫn vô hiệu, nút Xóa tuyến bật |
+| FE-PT-02 | Chọn điểm đi | Bấm một điểm trong khung bao | Gần P1 | Ghim A màu xanh lá xuất hiện. Ô ĐIỂM ĐI lúc đầu hiện tạm "Địa điểm đã chọn" và "Chưa có địa chỉ chi tiết", khoảng 1 giây sau hiện tên và địa chỉ tra từ Nominatim. Gợi ý đổi thành "Đã chọn điểm đi · Bấm để chọn điểm đến". Nút Tìm đường vẫn vô hiệu, nút Xóa tuyến bật |
 | FE-PT-03 | Chọn điểm đến | Bấm điểm thứ hai trong khung bao | Gần P2 | Ghim B màu đỏ xuất hiện, ô ĐIỂM ĐẾN hiện tên và địa chỉ. Gợi ý "Đã chọn 2 điểm · Có thể kéo ghim để điều chỉnh". Hiện khung "✧ Đã chọn hai điểm. Nhấn Tìm đường để xem kết quả.". Nút Tìm đường và So sánh bật |
 | FE-PT-04 | Chọn lại cặp điểm | Bấm điểm thứ ba trên bản đồ | Bất kỳ | Ghim A chuyển tới điểm vừa bấm, ghim B bị xóa, kết quả cũ (nếu có) bị xóa |
 | FE-PT-05 | Kéo ghim khi chưa tìm đường | Kéo ghim A hoặc B sang chỗ khác | Bất kỳ | Ghim nằm ở vị trí mới, tên và địa chỉ được tra lại, không tự gọi tìm đường |
@@ -400,7 +400,7 @@ Nếu muốn bắt đầu từ trạng thái sạch, xóa các khóa `its-map-de
 
 | Mã | Ca kiểm thử | Bước thực hiện | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|---|
-| FE-RES-01 | Điện thoại | DevTools > Toggle device toolbar, chọn chiều rộng 375 px | iPhone hoặc 375 × 812 | Bố cục chuyển thành dọc: thanh điều khiển ở trên, bản đồ ở dưới (cao khoảng 60% màn hình). Vẫn chọn điểm, tìm đường, so sánh và mở hộp thoại được, không có thanh cuộn ngang |
+| FE-RES-01 | Điện thoại | DevTools > Toggle device toolbar, chọn chiều rộng 375 px | iPhone hoặc 375 × 812 | Bố cục chuyển thành dọc: bản đồ ở trên (cao khoảng một nửa màn hình, từ 320 đến 490 px), thanh điều khiển ở dưới. Các nút Yêu thích, Đăng nhập, Đăng ký chuyển xuống mép dưới bản đồ. Vẫn chọn điểm, tìm đường, so sánh và mở hộp thoại được, không có thanh cuộn ngang |
 | FE-RES-02 | Máy tính bảng | Đặt chiều rộng 800 px | 800 × 1024 | Vẫn bố cục hai cột, thanh bên hẹp lại, các nút trên bản đồ không che nhau |
 
 ---
@@ -421,7 +421,7 @@ Các ca này không có điều kiện đạt cứng, chỉ ghi lại số đo k
 
 | Mã | Ca kiểm thử | Bước thực hiện | Dữ liệu | Giá trị tham chiếu |
 |---|---|---|---|---|
-| PERF-01 | Thời gian thuật toán trên Quận 1 | Chạy API-28 ba lần, ghi `avg_runtime_ms` và `median_runtime_ms` | n = 100, seed = 42 | Bảng 4.7 (máy Linux): trung bình 1,51 / 0,78 ms, trung vị 1,48 / 0,44 ms (Dijkstra / A\*). Lần đo ngày 30/11/2026 trên máy Linux khác: 1,61–1,84 / 0,86–0,93 ms. Mục tiêu của tiểu luận: A\* dưới 1 ms |
+| PERF-01 | Thời gian thuật toán trên Quận 1 | Chạy API-28 ba lần, ghi `avg_runtime_ms` và `median_runtime_ms` | n = 100, seed = 42 | Bảng 4.7 (máy Linux): trung bình 1,51 / 0,78 ms, trung vị 1,48 / 0,44 ms (Dijkstra / A\*). Lần đo ngày 30/11/2026 trên máy Linux khác: 1,61–1,85 / 0,86–0,96 ms. Mục tiêu của tiểu luận: A\* dưới 1 ms |
 | PERF-02 | Tỷ lệ cặp A\* nhanh hơn | Ghi `astar_faster_count` của PERF-01 | Như PERF-01 | Bảng 4.7: 95/100; Hình 4.4 (máy cá nhân): 91/100; dao động 94–95/100 khi chạy lại trên máy Linux |
 | PERF-03 | Thời gian chạy pytest | `pytest -q`, ghi thời gian ở dòng cuối | 71 ca | Báo cáo: 1,15 giây; lần đo ngày 30/11/2026: 1,92 giây |
 | PERF-04 | Thời gian khởi động khi có cache | Đo từ lúc chạy `uvicorn` tới khi `/health` phản hồi | Cache Quận 1 | Vài giây; mục 4.4.2: đọc GraphML và lọc liên thông mạnh có trung vị 0,143 giây |
