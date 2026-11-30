@@ -7,21 +7,19 @@ Mã công việc (ví dụ `2.3`) tham chiếu tới [03-chuc-nang-can-lam.md](0
 Hướng dẫn từng bước, gợi ý code và cách tự kiểm tra cho mỗi thành viên: [06-huong-dan-thanh-vien.md](06-huong-dan-thanh-vien.md).
 Nội dung báo cáo, slide và câu hỏi bảo vệ của từng người: [07-noi-dung-tung-nguoi.md](07-noi-dung-tung-nguoi.md).
 
-> Điền tên thật vào cột **Họ tên**.
-
 ## 1. Tổng quan vai trò
 
 | # | Họ tên | Vai trò | Code phụ trách | Báo cáo phụ trách |
 |---|---|---|---|---|
-| TV1 | *(Nhóm trưởng)* | Quản lý, tích hợp FE–BE | Cấu hình BE, API, CI | Kết luận, tổng hợp báo cáo, slide |
-| TV2 | | BE – Dữ liệu bản đồ | Tải bản đồ, cache, trọng số | Tổng quan bản đồ số |
-| TV3 | | BE – Thuật toán | Dijkstra, A\*, test | Lý thuyết thuật toán |
-| TV4 | | FE – Bản đồ | Leaflet, chọn điểm, vẽ đường | Hệ thống tìm đường thực tế |
-| TV5 | | FE – Giao diện & Đánh giá | Bảng điều khiển, biểu đồ, benchmark | Kết quả thực nghiệm |
+| TV1 | Mạch Duy An *(nhóm trưởng)* | Quản lý, tích hợp FE–BE | Cấu hình BE, API, CI | Kết luận, tổng hợp báo cáo, slide |
+| TV2 | Ngô Hoàng Đắc Tri | BE – Dữ liệu bản đồ | Tải bản đồ, cache, trọng số | Tổng quan bản đồ số |
+| TV3 | Lý Thế Vinh | BE – Thuật toán | Dijkstra, A\*, test | Lý thuyết thuật toán |
+| TV4 | Hoàng Nguyễn Xuân Tuyền | FE – Bản đồ | Leaflet, chọn điểm, vẽ đường | Hệ thống tìm đường thực tế |
+| TV5 | Cao Minh Trí | FE – Giao diện & Đánh giá | Bảng điều khiển, biểu đồ, benchmark | Kết quả thực nghiệm |
 
 ## 2. Chi tiết từng người
 
-### TV1 – Nhóm trưởng
+### TV1 – Nhóm trưởng (Mạch Duy An)
 **Quản lý**
 - Chia việc, theo dõi tiến độ, họp nhóm hằng tuần
 - Review và merge Pull Request vào `main`
@@ -38,7 +36,7 @@ Nội dung báo cáo, slide và câu hỏi bảo vệ của từng người: [07
 - Ghép báo cáo, thống nhất định dạng
 - Làm slide, điều phối buổi demo
 
-### TV2 – BE: Dữ liệu bản đồ
+### TV2 – BE: Dữ liệu bản đồ (Ngô Hoàng Đắc Tri)
 **Code**
 - `2.2` `graph_loader.py`: tải bản đồ quận bằng OSMnx, cache `.graphml`, nạp khi khởi động
 - `2.2` API `/api/graph/info`
@@ -51,7 +49,7 @@ Nội dung báo cáo, slide và câu hỏi bảo vệ của từng người: [07
 - `1.3` So sánh nguồn dữ liệu bản đồ
 - `1.4` Hệ tọa độ, tile map
 
-### TV3 – BE: Thuật toán
+### TV3 – BE: Thuật toán (Lý Thế Vinh)
 **Code**
 - `2.3` `haversine`, `reconstruct_path` trong `utils.py`
 - `2.3` `dijkstra.py`, `astar.py`
@@ -63,7 +61,7 @@ Nội dung báo cáo, slide và câu hỏi bảo vệ của từng người: [07
 - `1.6`–`1.10` Các thuật toán: BFS/DFS, Dijkstra, A\*, Bidirectional, CH/ALT
 - `1.12` Bảng so sánh thuật toán
 
-### TV4 – FE: Bản đồ
+### TV4 – FE: Bản đồ (Hoàng Nguyễn Xuân Tuyền)
 **Code**
 - `3.1` `main.jsx`, bố cục `App.jsx`
 - `3.2` `MapView.jsx`: hiển thị bản đồ, chọn điểm, kéo thả marker, vẽ đường đi, vẽ node đã duyệt, khung bao quận
@@ -73,7 +71,7 @@ Nội dung báo cáo, slide và câu hỏi bảo vệ của từng người: [07
 - `1.11` Các hệ thống tìm đường thực tế: OSRM, GraphHopper, Valhalla, Google Directions
 - Chụp hình giao diện cho báo cáo
 
-### TV5 – FE: Giao diện & Đánh giá
+### TV5 – FE: Giao diện & Đánh giá (Cao Minh Trí)
 **Code**
 - `3.3` `ControlPanel.jsx`
 - `3.4` `StatsPanel.jsx`
