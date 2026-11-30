@@ -21,3 +21,4 @@ FE và BE chạy riêng, mỗi bên một port. Xem hướng dẫn chạy trong 
 - [Hướng dẫn thực hiện cho từng thành viên](docs/06-huong-dan-thanh-vien.md)
 - [Nội dung báo cáo và thuyết trình của từng người](docs/07-noi-dung-tung-nguoi.md)
 - [Kịch bản kiểm thử các chức năng](docs/08-kich-ban-test.md)
+- [Phân công công việc cuối kì](docs/09-phan-cong-cuoi-ki.md)
